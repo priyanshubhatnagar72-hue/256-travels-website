@@ -23,6 +23,7 @@
             --accent-brand: #ff6600;  
             --accent-gradient: linear-gradient(135deg, #ff6600 0%, #ff9e22 100%);
             --accent-hover: #e65c00;
+            --whatsapp-green: #25d366;
             
             /* Text */
             --text-main: #f8fafc;
@@ -30,9 +31,10 @@
             
             /* Measurements */
             --container-width: 1280px;
-            --header-height: 80px;
             --radius-md: 8px;
             --radius-lg: 16px;
+            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 20px rgba(255, 102, 0, 0.3);
         }
 
         /* --- Global Reset --- */
@@ -155,15 +157,20 @@
         
         .form-group label { display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; letter-spacing: 1px; }
         
-        .form-input, .country-select {
+        .form-input {
             width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
             color: white; padding: 14px 16px; border-radius: var(--radius-md); font-size: 16px;
             transition: all 0.3s; outline: none;
         }
-        .form-input:focus, .country-select:focus { border-color: var(--accent-brand); background: rgba(255,255,255,0.1); }
+        .form-input:focus { border-color: var(--accent-brand); background: rgba(255,255,255,0.1); }
         
         .phone-group { display: flex; gap: 10px; }
-        .country-select { width: 100px; padding: 14px 10px; cursor: pointer; }
+        .country-select {
+            width: 100px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: white; padding: 14px 10px; border-radius: var(--radius-md); font-size: 14px;
+            outline: none; cursor: pointer;
+        }
+        .country-select:focus { border-color: var(--accent-brand); }
         .country-select option { background-color: var(--bg-deep); }
 
         .btn-premium {
@@ -263,25 +270,20 @@
 
         /* --- RESPONSIVE BREAKPOINTS --- */
         
-        /* Tablets (1024px and below) */
         @media (max-width: 1024px) {
             .footer-grid { grid-template-columns: 1fr 1fr; }
-            .hero { background-attachment: scroll; } /* Fix for parallax on touch devices */
+            .hero { background-attachment: scroll; }
         }
 
-        /* Mobile (768px and below) */
         @media (max-width: 768px) {
-            /* Fix Content Visibility */
             .fade-up { opacity: 1 !important; transform: none !important; }
             
-            /* Top Bar & Nav */
             .top-bar-container { justify-content: space-between; font-size: 0.75rem; }
-            .top-bar span:last-child { display: none; } /* Hide Email */
+            .top-bar span:last-child { display: none; }
             
             .navbar { top: 40px; padding: 15px 0; background: rgba(2,6,23,0.95); }
             .navbar.scrolled { top: 0; }
             
-            /* Mobile Menu Overlay */
             .nav-links {
                 position: fixed; top: 0; right: 0; width: 100%; height: 100vh;
                 background: rgba(2, 6, 23, 0.98); flex-direction: column;
@@ -293,20 +295,20 @@
             .nav-links a { font-size: 1.5rem; color: white; }
             .menu-toggle { display: block; z-index: 999; position: relative; }
             
-            /* Hero adjustments */
             .hero-content { margin-top: 60px; }
-            
-            /* Enquiry Form */
             .enquiry-section { margin-top: 0; padding-top: 0; background: var(--bg-deep); }
             .enquiry-card { border-radius: 0; border: none; background: transparent; padding: 40px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
             .enquiry-form { grid-template-columns: 1fr; }
             
-            /* Leadership & Footer */
             .leadership-card { flex-direction: column; text-align: center; padding: 30px 20px; }
             .footer-grid { grid-template-columns: 1fr; gap: 40px; }
-            
-            /* WhatsApp */
             .whatsapp-float { width: 50px; height: 50px; font-size: 24px; bottom: 20px; right: 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            .top-bar-container { justify-content: center; }
+            .global-dropdown { font-size: 0.75rem; }
+            .global-list { width: 220px; right: -20px; }
         }
     </style>
 </head>
@@ -641,7 +643,7 @@
             // --------------------------------------------------------
             // PASTE YOUR GOOGLE SCRIPT URL BELOW
             // --------------------------------------------------------
-            const GOOGLE_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_WEB_APP_URL_HERE'; 
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybpLTpeEidOGEciRxuS7yAx97Z7_6stczmniYlcOgMB4OOAndnEoKN6pqnanBH_9tq/exec'; 
 
             enquiryForm.addEventListener('submit', (e) => {
                 e.preventDefault();
