@@ -157,22 +157,15 @@
         
         .form-group label { display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; letter-spacing: 1px; }
         
+        /* Unified Input Style */
         .form-input {
             width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
             color: white; padding: 14px 16px; border-radius: var(--radius-md); font-size: 16px;
-            transition: all 0.3s; outline: none;
+            transition: all 0.3s; outline: none; height: 52px;
         }
         .form-input:focus { border-color: var(--accent-brand); background: rgba(255,255,255,0.1); }
         
-        .phone-group { display: flex; gap: 10px; }
-        .country-select {
-            width: 100px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-            color: white; padding: 14px 10px; border-radius: var(--radius-md); font-size: 14px;
-            outline: none; cursor: pointer;
-        }
-        .country-select:focus { border-color: var(--accent-brand); }
-        .country-select option { background-color: var(--bg-deep); }
-
+        /* Button */
         .btn-premium {
             background: var(--accent-gradient); color: white; border: none; padding: 0 30px;
             font-size: 1rem; font-weight: 700; border-radius: var(--radius-md); cursor: pointer;
@@ -366,16 +359,7 @@
                     
                     <div class="form-group">
                         <label>Phone Number</label>
-                        <div class="phone-group">
-                            <select name="countryCode" class="country-select">
-                                <option value="+233">+233</option>
-                                <option value="+91">+91</option>
-                                <option value="+1">+1</option>
-                                <option value="+44">+44</option>
-                                <option value="+971">+971</option>
-                            </select>
-                            <input type="tel" name="phone" class="form-input" placeholder="123 456 789" required>
-                        </div>
+                        <input type="tel" name="phone" class="form-input" placeholder="+233 123 456 789" required>
                     </div>
 
                     <div class="form-group">
@@ -585,7 +569,6 @@
             
             menuToggle.addEventListener('click', () => {
                 navLinks.classList.toggle('active');
-                // Change icon from bars to times
                 const icon = menuToggle.querySelector('i');
                 if (navLinks.classList.contains('active')) {
                     icon.classList.remove('fa-bars');
@@ -596,7 +579,6 @@
                 }
             });
 
-            // Close menu when a link is clicked
             document.querySelectorAll('.nav-links a').forEach(link => {
                 link.addEventListener('click', () => {
                     navLinks.classList.remove('active');
@@ -615,7 +597,7 @@
                 }
             });
 
-            // 3. Scroll Animations (Disabled on Mobile for Reliability)
+            // 3. Scroll Animations (Optimized)
             const isMobile = window.innerWidth <= 768;
             if (!isMobile) {
                 const observer = new IntersectionObserver((entries) => {
@@ -643,7 +625,7 @@
             // --------------------------------------------------------
             // PASTE YOUR GOOGLE SCRIPT URL BELOW
             // --------------------------------------------------------
-            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybpLTpeEidOGEciRxuS7yAx97Z7_6stczmniYlcOgMB4OOAndnEoKN6pqnanBH_9tq/exec'; 
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRlmFmzxoKJiX6jOOXPo4z5nurl7aDS-WhezlRed3OIb-FaN-mQ71-gxlKjxfuH6m4/exec'; 
 
             enquiryForm.addEventListener('submit', (e) => {
                 e.preventDefault();
@@ -653,7 +635,6 @@
 
                 const formData = new FormData(enquiryForm);
                 const data = Object.fromEntries(formData.entries());
-                data.phone = data.countryCode + " " + data.phone; 
 
                 fetch(GOOGLE_SCRIPT_URL, {
                     method: 'POST',
