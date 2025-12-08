@@ -6,8 +6,10 @@
     <meta name="description" content="256 Travels - Global Mobility, Perfected. Corporate travel, visa assistance, and luxury holidays.">
     <title>256 Travels | Global Mobility, Perfected</title>
     
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -123,7 +125,7 @@
 
         /* --- Hero Section --- */
         .hero {
-            height: 100vh; min-height: 650px; position: relative;
+            height: 100vh; min-height: 750px; position: relative;
             background: linear-gradient(to bottom, rgba(2,6,23,0.3), rgba(2,6,23,0.8)), 
                         url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
             background-size: cover; background-position: center; background-attachment: fixed;
@@ -145,32 +147,78 @@
         
         .hero p { font-size: clamp(1.1rem, 4vw, 1.4rem); color: rgba(255,255,255,0.9); font-weight: 300; max-width: 700px; margin: 0 auto 40px; }
 
-        /* --- Enquiry Form --- */
-        .enquiry-section { margin-top: -100px; position: relative; z-index: 10; padding-bottom: 40px; }
+        /* --- NEW ENQUIRY FORM STYLES --- */
+        .enquiry-section { margin-top: -120px; position: relative; z-index: 10; padding-bottom: 40px; }
         .enquiry-card {
             background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255,255,255,0.1); border-top: 4px solid var(--accent-brand);
-            border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-soft);
+            border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-soft);
+        }
+
+        /* 1. Trip Options Row */
+        .trip-options { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
+        .radio-group { display: flex; gap: 15px; }
+        .radio-label { color: var(--text-main); font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .radio-label input { accent-color: var(--accent-brand); }
+        .class-select {
+            background: transparent; color: var(--accent-brand); border: none; font-weight: 700; cursor: pointer; outline: none; margin-left: auto;
+        }
+        .class-select option { background: var(--bg-deep); color: white; }
+
+        /* 2. Main Booking Grid */
+        .booking-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 15px; margin-bottom: 20px;
         }
         
-        .enquiry-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; align-items: end; }
+        /* Unified Input Box Style for Grid */
+        .input-box {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-md); padding: 8px 12px; position: relative;
+            transition: 0.3s;
+        }
+        .input-box:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+        .input-box label { display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; font-weight: 600; }
+        .input-box input {
+            width: 100%; background: transparent; border: none; color: white; font-size: 1rem; font-weight: 500; outline: none;
+        }
+        /* Date Input Fix */
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+
+        /* Passenger Dropdown */
+        .passenger-trigger { cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 500; height: 24px;}
+        .passenger-dropdown {
+            position: absolute; top: 110%; left: 0; width: 250px;
+            background: var(--bg-surface); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-md); padding: 15px; z-index: 50;
+            display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .passenger-dropdown.show { display: block; }
         
-        .form-group label { display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; letter-spacing: 1px; }
-        
-        /* Unified Input Style */
-        .form-input {
+        .pax-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .pax-label span { display: block; font-size: 0.8rem; color: var(--text-muted); }
+        .pax-controls { display: flex; align-items: center; gap: 10px; }
+        .pax-btn {
+            width: 25px; height: 25px; background: rgba(255,255,255,0.1); border: none; color: white;
+            border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .pax-btn:hover { background: var(--accent-brand); }
+        .pax-apply { width: 100%; padding: 8px; background: var(--accent-brand); border: none; color: white; border-radius: 4px; cursor: pointer; margin-top: 5px; font-weight: 600; }
+
+        /* 3. Contact Grid */
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 15px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .contact-input {
             width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-            color: white; padding: 14px 16px; border-radius: var(--radius-md); font-size: 16px;
-            transition: all 0.3s; outline: none; height: 52px;
+            color: white; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.95rem; outline: none;
         }
-        .form-input:focus { border-color: var(--accent-brand); background: rgba(255,255,255,0.1); }
-        
-        /* Button */
+        .contact-input:focus { border-color: var(--accent-brand); }
+
         .btn-premium {
             background: var(--accent-gradient); color: white; border: none; padding: 0 30px;
             font-size: 1rem; font-weight: 700; border-radius: var(--radius-md); cursor: pointer;
             text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s;
-            box-shadow: 0 0 20px rgba(255, 102, 0, 0.3); height: 52px; width: 100%;
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.3); height: 48px; width: 100%;
             display: flex; align-items: center; justify-content: center; gap: 10px;
         }
         .btn-premium:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255, 102, 0, 0.5); }
@@ -266,6 +314,9 @@
         @media (max-width: 1024px) {
             .footer-grid { grid-template-columns: 1fr 1fr; }
             .hero { background-attachment: scroll; }
+            .booking-grid { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+            .contact-grid button { grid-column: span 2; }
         }
 
         @media (max-width: 768px) {
@@ -289,9 +340,14 @@
             .menu-toggle { display: block; z-index: 999; position: relative; }
             
             .hero-content { margin-top: 60px; }
+            
+            /* Enquiry Form Mobile */
             .enquiry-section { margin-top: 0; padding-top: 0; background: var(--bg-deep); }
             .enquiry-card { border-radius: 0; border: none; background: transparent; padding: 40px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-            .enquiry-form { grid-template-columns: 1fr; }
+            .booking-grid, .contact-grid { grid-template-columns: 1fr; }
+            .contact-grid button { grid-column: span 1; }
+            .trip-options { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .class-select { margin-left: 0; }
             
             .leadership-card { flex-direction: column; text-align: center; padding: 30px 20px; }
             .footer-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -307,6 +363,7 @@
 </head>
 <body>
 
+    <!-- Top Bar -->
     <div class="top-bar">
         <div class="container top-bar-container">
             <div class="global-dropdown">
@@ -324,6 +381,7 @@
         </div>
     </div>
 
+    <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
             <a href="#" class="logo">
@@ -339,6 +397,7 @@
         </div>
     </nav>
 
+    <!-- Hero Section -->
     <header class="hero">
         <div class="hero-content fade-up">
             <span class="hero-subtitle">Global Mobility, Perfected</span>
@@ -348,42 +407,102 @@
         </div>
     </header>
 
+    <!-- NEW ENQUIRY FORM SECTION -->
     <section class="enquiry-section fade-up" id="enquiry">
         <div class="container">
             <div class="enquiry-card">
                 <form class="enquiry-form" id="enquiryForm">
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" name="fullName" class="form-input" placeholder="John Doe" required>
-                    </div>
                     
-                    <div class="form-group">
-                        <label>Phone Number</label>
-                        <input type="tel" name="phone" class="form-input" placeholder="+233 123 456 789" required>
+                    <!-- 1. Options Row (Trip Type & Class) -->
+                    <div class="trip-options">
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="tripType" value="One Way"> One Way</label>
+                            <label class="radio-label"><input type="radio" name="tripType" value="Round Trip" checked> Round Trip</label>
+                            <label class="radio-label"><input type="radio" name="tripType" value="Multi City"> Multi City</label>
+                        </div>
+                        <select name="flightClass" class="class-select">
+                            <option value="Economy">Economy</option>
+                            <option value="Premium Economy">Premium Economy</option>
+                            <option value="Business" selected>Business</option>
+                            <option value="First Class">First Class</option>
+                        </select>
                     </div>
 
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" name="email" class="form-input" placeholder="john@example.com" required>
+                    <!-- 2. Main Grid (From, To, Dates, Passengers) -->
+                    <div class="booking-grid">
+                        <!-- From & To combined visually for mobile stack or separate -->
+                        <div class="input-box">
+                            <label>From</label>
+                            <input type="text" name="from" placeholder="Origin City" required>
+                        </div>
+                        <div class="input-box">
+                            <label>To</label>
+                            <input type="text" name="to" placeholder="Destination" required>
+                        </div>
+                        
+                        <div class="input-box">
+                            <label>Departure</label>
+                            <input type="date" name="departureDate" required>
+                        </div>
+                        <div class="input-box">
+                            <label>Return</label>
+                            <input type="date" name="returnDate">
+                        </div>
+
+                        <!-- Passenger Counter -->
+                        <div class="input-box" style="grid-column: span 2; position: relative;">
+                            <label>Passengers</label>
+                            <div class="passenger-trigger" onclick="togglePax()">
+                                <span id="paxSummary">1 Passenger</span>
+                                <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                            </div>
+                            <!-- Hidden Dropdown -->
+                            <div class="passenger-dropdown" id="paxDropdown">
+                                <div class="pax-row">
+                                    <div class="pax-label">Adults <span>12y +</span></div>
+                                    <div class="pax-controls">
+                                        <button type="button" class="pax-btn" onclick="updatePax('adult', -1)">-</button>
+                                        <span id="adultCount">1</span>
+                                        <button type="button" class="pax-btn" onclick="updatePax('adult', 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="pax-row">
+                                    <div class="pax-label">Children <span>2y - 12y</span></div>
+                                    <div class="pax-controls">
+                                        <button type="button" class="pax-btn" onclick="updatePax('child', -1)">-</button>
+                                        <span id="childCount">0</span>
+                                        <button type="button" class="pax-btn" onclick="updatePax('child', 1)">+</button>
+                                    </div>
+                                </div>
+                                <div class="pax-row">
+                                    <div class="pax-label">Infants <span>Below 2y</span></div>
+                                    <div class="pax-controls">
+                                        <button type="button" class="pax-btn" onclick="updatePax('infant', -1)">-</button>
+                                        <span id="infantCount">0</span>
+                                        <button type="button" class="pax-btn" onclick="updatePax('infant', 1)">+</button>
+                                    </div>
+                                </div>
+                                <button type="button" class="pax-apply" onclick="togglePax()">Done</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>Traveling From</label>
-                        <input type="text" name="from" class="form-input" placeholder="Origin City" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Traveling To</label>
-                        <input type="text" name="to" class="form-input" placeholder="Destination" required>
-                    </div>
-                    <div class="form-group" style="align-self: end;">
+
+                    <!-- 3. Contact Details Row -->
+                    <div class="contact-grid">
+                        <input type="text" name="fullName" class="contact-input" placeholder="Full Name" required>
+                        <input type="email" name="email" class="contact-input" placeholder="Email" required>
+                        <input type="tel" name="phone" class="contact-input" placeholder="Phone (+233...)" required>
                         <button type="submit" class="btn-premium">
-                            Request Consultation <i class="fas fa-arrow-right"></i>
+                            Search Flights <i class="fas fa-arrow-right"></i>
                         </button>
                     </div>
+
                 </form>
             </div>
         </div>
     </section>
 
+    <!-- Philosophy -->
     <section class="section-padding" id="about">
         <div class="container">
             <div class="section-header fade-up">
@@ -410,6 +529,7 @@
                 </div>
             </div>
 
+            <!-- Leadership Spotlight -->
             <div class="leadership-section fade-up">
                 <div class="leadership-card">
                     <div class="leader-avatar">
@@ -425,6 +545,7 @@
         </div>
     </section>
 
+    <!-- Services -->
     <section class="section-padding services-section" id="services">
         <div class="container">
             <div class="section-header fade-up">
@@ -497,6 +618,7 @@
         </div>
     </section>
 
+    <!-- Mission Banner -->
     <section class="mission-section">
         <div class="mission-content fade-up">
             <i class="fas fa-quote-left quote-icon"></i>
@@ -504,6 +626,7 @@
         </div>
     </section>
 
+    <!-- Footer -->
     <footer id="contact">
         <div class="container">
             <div class="footer-grid">
@@ -556,10 +679,12 @@
         </div>
     </footer>
 
+    <!-- WhatsApp Floating Widget -->
     <a href="https://wa.me/233554637256" class="whatsapp-float" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
 
+    <!-- Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             
@@ -569,6 +694,7 @@
             
             menuToggle.addEventListener('click', () => {
                 navLinks.classList.toggle('active');
+                // Change icon from bars to times
                 const icon = menuToggle.querySelector('i');
                 if (navLinks.classList.contains('active')) {
                     icon.classList.remove('fa-bars');
@@ -579,6 +705,7 @@
                 }
             });
 
+            // Close menu when a link is clicked
             document.querySelectorAll('.nav-links a').forEach(link => {
                 link.addEventListener('click', () => {
                     navLinks.classList.remove('active');
@@ -597,7 +724,7 @@
                 }
             });
 
-            // 3. Scroll Animations (Optimized)
+            // 3. Scroll Animations (Disabled on Mobile for Reliability)
             const isMobile = window.innerWidth <= 768;
             if (!isMobile) {
                 const observer = new IntersectionObserver((entries) => {
@@ -620,12 +747,40 @@
                 });
             }
 
-            // 4. Form Logic (Google Sheets)
+            // 4. Passenger Counter Logic
+            let paxCounts = { adult: 1, child: 0, infant: 0 };
+            window.togglePax = function() {
+                document.getElementById('paxDropdown').classList.toggle('show');
+            }
+            
+            window.updatePax = function(type, change) {
+                const newCount = paxCounts[type] + change;
+                if(newCount < 0) return;
+                if(type === 'adult' && newCount < 1) return; // Min 1 adult
+                
+                paxCounts[type] = newCount;
+                document.getElementById(type+'Count').innerText = newCount;
+                
+                // Update Summary
+                const total = paxCounts.adult + paxCounts.child + paxCounts.infant;
+                document.getElementById('paxSummary').innerText = total + " Passenger" + (total>1?"s":"");
+            }
+
+            // Close dropdown if clicking outside
+            document.addEventListener('click', function(e) {
+                const trigger = document.querySelector('.passenger-trigger');
+                const dropdown = document.getElementById('paxDropdown');
+                if (!trigger.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.classList.remove('show');
+                }
+            });
+
+            // 5. Form Logic (Google Sheets)
             const enquiryForm = document.getElementById('enquiryForm');
             // --------------------------------------------------------
             // PASTE YOUR GOOGLE SCRIPT URL BELOW
             // --------------------------------------------------------
-            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRlmFmzxoKJiX6jOOXPo4z5nurl7aDS-WhezlRed3OIb-FaN-mQ71-gxlKjxfuH6m4/exec'; 
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzRFYMKL4HQpwNNrOWvo0TEJkLKFzGIr0qPNSvJMa3sV8y-tpHcHjvUtGPgk7Antrw5/exec'; 
 
             enquiryForm.addEventListener('submit', (e) => {
                 e.preventDefault();
@@ -635,6 +790,9 @@
 
                 const formData = new FormData(enquiryForm);
                 const data = Object.fromEntries(formData.entries());
+                
+                // Add passenger string
+                data.passengers = `Adults: ${paxCounts.adult}, Children: ${paxCounts.child}, Infants: ${paxCounts.infant}`;
 
                 fetch(GOOGLE_SCRIPT_URL, {
                     method: 'POST',
